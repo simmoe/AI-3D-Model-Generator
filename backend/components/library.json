@@ -1,0 +1,387 @@
+{
+  "components": [
+    {
+      "id": "m5stickc_plus2",
+      "name": "M5StickC Plus2",
+      "category": "microcontroller",
+      "description": "Kompakt ESP32-baseret mikrokontroller med 1.14\" TFT-skaerm, batteri, IMU og IR-sender.",
+      "dimensions": {
+        "width": 25.4,
+        "depth": 54.2,
+        "height": 13.7,
+        "unit": "mm"
+      },
+      "mounting": {
+        "type": "friction_fit",
+        "tolerance": 0.4,
+        "notes": "Brug friktion eller clips. Ingen skruehuller paa enheden."
+      },
+      "ports": [
+        {
+          "name": "USB-C",
+          "side": "bottom",
+          "offset_x": 12.7,
+          "offset_y": 0,
+          "width": 9.0,
+          "height": 3.5,
+          "depth": 7.0
+        },
+        {
+          "name": "Grove",
+          "side": "top",
+          "offset_x": 12.7,
+          "offset_y": 0,
+          "width": 10.0,
+          "height": 5.0,
+          "depth": 6.0
+        }
+      ],
+      "display": {
+        "side": "front",
+        "offset_x": 3.5,
+        "offset_y": 8.0,
+        "width": 18.0,
+        "height": 32.0
+      },
+      "buttons": [
+        {
+          "name": "Button A",
+          "side": "front",
+          "offset_x": 12.7,
+          "offset_y": 44.0,
+          "diameter": 8.0
+        },
+        {
+          "name": "Power/Button B",
+          "side": "right",
+          "offset_x": 0,
+          "offset_y": 27.0,
+          "width": 4.0,
+          "height": 6.0
+        }
+      ],
+      "clearance": {
+        "bottom": 5.0,
+        "top": 3.0,
+        "notes": "Minimum 5mm under for USB-C kabel. Grove-port kraever 3mm over."
+      },
+      "openscad_module": "m5stickc_plus2",
+      "image_url": null,
+      "datasheet_url": "https://docs.m5stack.com/en/core/m5stickc_plus2"
+    },
+    {
+      "id": "m5stack_core2",
+      "name": "M5Stack Core2",
+      "category": "microcontroller",
+      "description": "ESP32-baseret mikrokontroller med 2\" touch-skaerm, mikrofon, hoejttaler, SD-kort og batteri.",
+      "dimensions": {
+        "width": 54.0,
+        "depth": 54.0,
+        "height": 16.0,
+        "unit": "mm"
+      },
+      "mounting": {
+        "type": "m3_screws",
+        "holes": [
+          { "x": 3.0, "y": 3.0 },
+          { "x": 51.0, "y": 3.0 },
+          { "x": 3.0, "y": 51.0 },
+          { "x": 51.0, "y": 51.0 }
+        ],
+        "hole_diameter": 3.2,
+        "tolerance": 0.3,
+        "notes": "Fire M3-skruehuller i hjoernerne."
+      },
+      "ports": [
+        {
+          "name": "USB-C",
+          "side": "bottom",
+          "offset_x": 27.0,
+          "offset_y": 0,
+          "width": 9.0,
+          "height": 3.5,
+          "depth": 7.0
+        },
+        {
+          "name": "Grove Port A",
+          "side": "left",
+          "offset_x": 0,
+          "offset_y": 8.0,
+          "width": 5.0,
+          "height": 10.0,
+          "depth": 6.0
+        }
+      ],
+      "display": {
+        "side": "front",
+        "offset_x": 5.0,
+        "offset_y": 5.0,
+        "width": 44.0,
+        "height": 44.0
+      },
+      "clearance": {
+        "bottom": 5.0,
+        "notes": "Minimum 5mm under for USB-C."
+      },
+      "openscad_module": "m5stack_core2",
+      "datasheet_url": "https://docs.m5stack.com/en/core/core2_v1.1"
+    },
+    {
+      "id": "m5_env_iii",
+      "name": "M5Stack ENV III Unit",
+      "category": "sensor",
+      "description": "Temperatur-, fugtigheds- og trykmaaler (SHT30 + QMP6988). Grove-interface.",
+      "dimensions": {
+        "width": 32.2,
+        "depth": 24.2,
+        "height": 8.1,
+        "unit": "mm"
+      },
+      "mounting": {
+        "type": "lego_compatible",
+        "holes": [
+          { "x": 8.0, "y": 8.0 },
+          { "x": 24.0, "y": 8.0 }
+        ],
+        "hole_diameter": 4.8,
+        "tolerance": 0.3,
+        "notes": "LEGO-kompatible huller. Alternativt friktion."
+      },
+      "ports": [
+        {
+          "name": "Grove",
+          "side": "left",
+          "offset_x": 0,
+          "offset_y": 12.1,
+          "width": 5.0,
+          "height": 10.0,
+          "depth": 6.0
+        }
+      ],
+      "clearance": {
+        "top": 2.0,
+        "notes": "Sensoren skal have fri luft over sig for praecise maalinger."
+      },
+      "openscad_module": "m5_env_iii",
+      "datasheet_url": "https://docs.m5stack.com/en/unit/envIII"
+    },
+    {
+      "id": "ws2812_strip_30",
+      "name": "WS2812B LED Strip (30 LED/m)",
+      "category": "led",
+      "description": "Adresserbar RGB LED-strip med 30 LED pr. meter. Kan klippes mellem hver LED.",
+      "dimensions": {
+        "width": 10.0,
+        "depth": 1000.0,
+        "height": 2.5,
+        "unit": "mm",
+        "notes": "Bredde 10mm fast. Laengde klippes i intervaller af 33.3mm (1 LED). Hoejde inkl. LED-dome."
+      },
+      "mounting": {
+        "type": "channel",
+        "channel_width": 11.0,
+        "channel_depth": 3.0,
+        "tolerance": 0.5,
+        "notes": "Monter i U-formet kanal. 3M-tape paa bagside."
+      },
+      "ports": [
+        {
+          "name": "Wires (3-pin)",
+          "side": "left",
+          "offset_x": 0,
+          "offset_y": 5.0,
+          "width": 3.0,
+          "height": 3.0,
+          "depth": 8.0,
+          "notes": "3 ledninger: 5V, GND, DIN. Hver 2-3mm diameter."
+        }
+      ],
+      "electrical": {
+        "voltage": 5.0,
+        "current_per_led_ma": 60,
+        "data_pin": "DIN"
+      },
+      "openscad_module": "ws2812_strip",
+      "datasheet_url": "https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf"
+    },
+    {
+      "id": "sg90_servo",
+      "name": "SG90 Micro Servo",
+      "category": "actuator",
+      "description": "Lille 9g servo med 180 graders rotation. Standard i Arduino/M5Stack projekter.",
+      "dimensions": {
+        "width": 12.2,
+        "depth": 22.8,
+        "height": 28.5,
+        "unit": "mm",
+        "notes": "Hoejde inkluderer output-shaft (4.5mm over body)."
+      },
+      "mounting": {
+        "type": "screw_ears",
+        "ear_width": 32.5,
+        "ear_height": 2.5,
+        "ear_y_offset": 16.0,
+        "screw_holes": [
+          { "x": 2.5, "y": 16.0 },
+          { "x": 30.0, "y": 16.0 }
+        ],
+        "hole_diameter": 2.2,
+        "tolerance": 0.3,
+        "notes": "To monteringsoerer med M2-skruehuller."
+      },
+      "ports": [
+        {
+          "name": "Kabel (3-pin)",
+          "side": "back",
+          "offset_x": 6.0,
+          "offset_y": 28.5,
+          "width": 6.0,
+          "height": 3.0,
+          "depth": 150.0,
+          "notes": "3-pin kabel: Signal (orange), VCC (roed), GND (brun). Ca. 150mm langt."
+        }
+      ],
+      "mechanical": {
+        "shaft_diameter": 4.8,
+        "shaft_height": 4.5,
+        "rotation_degrees": 180,
+        "torque_kg_cm": 1.8
+      },
+      "openscad_module": "sg90_servo",
+      "datasheet_url": "http://www.towerpro.com.tw/product/sg90-analog/"
+    },
+    {
+      "id": "oled_096_ssd1306",
+      "name": "0.96\" OLED Display (SSD1306)",
+      "category": "display",
+      "description": "128x64 pixel OLED-display med I2C-interface. Meget udbredt i prototyper.",
+      "dimensions": {
+        "width": 27.3,
+        "depth": 27.8,
+        "height": 4.3,
+        "unit": "mm"
+      },
+      "mounting": {
+        "type": "m2_screws",
+        "holes": [
+          { "x": 1.5, "y": 1.5 },
+          { "x": 25.8, "y": 1.5 },
+          { "x": 1.5, "y": 26.3 },
+          { "x": 25.8, "y": 26.3 }
+        ],
+        "hole_diameter": 2.2,
+        "tolerance": 0.3,
+        "notes": "Fire M2-skruehuller i hjoernerne."
+      },
+      "display": {
+        "side": "front",
+        "offset_x": 2.0,
+        "offset_y": 5.0,
+        "width": 23.0,
+        "height": 12.0,
+        "notes": "Synligt omraade er 23x12mm. Pin-header i bunden."
+      },
+      "ports": [
+        {
+          "name": "Pin Header (4-pin)",
+          "side": "bottom",
+          "offset_x": 8.0,
+          "offset_y": 0,
+          "width": 10.0,
+          "height": 8.5,
+          "depth": 2.54,
+          "notes": "4 pins: VCC, GND, SCL, SDA. 2.54mm pitch."
+        }
+      ],
+      "openscad_module": "oled_096",
+      "datasheet_url": "https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf"
+    },
+    {
+      "id": "buzzer_passive_12mm",
+      "name": "Passiv Buzzer 12mm",
+      "category": "audio",
+      "description": "12mm passiv buzzer til tonesignal. Kraever PWM-signal.",
+      "dimensions": {
+        "width": 12.0,
+        "depth": 12.0,
+        "height": 9.5,
+        "unit": "mm"
+      },
+      "mounting": {
+        "type": "friction_fit",
+        "tolerance": 0.4,
+        "notes": "Cylindrisk form -- friktion i rundt hul eller hot glue."
+      },
+      "ports": [
+        {
+          "name": "Pins (2-pin)",
+          "side": "bottom",
+          "offset_x": 3.0,
+          "offset_y": 0,
+          "width": 6.0,
+          "height": 6.0,
+          "depth": 2.54
+        }
+      ],
+      "openscad_module": "buzzer_12mm",
+      "datasheet_url": null
+    },
+    {
+      "id": "push_button_12mm",
+      "name": "Trykknap 12mm",
+      "category": "input",
+      "description": "Standard momentary push button, 12mm diameter. Snap-in montering.",
+      "dimensions": {
+        "width": 12.0,
+        "depth": 12.0,
+        "height": 7.0,
+        "unit": "mm"
+      },
+      "mounting": {
+        "type": "snap_in",
+        "hole_diameter": 12.2,
+        "panel_thickness_max": 3.0,
+        "tolerance": 0.2,
+        "notes": "Klik-i-hul montering. Hul i panel: 12.2mm diameter."
+      },
+      "ports": [
+        {
+          "name": "Pins (2-pin)",
+          "side": "bottom",
+          "offset_x": 3.0,
+          "offset_y": 0,
+          "width": 6.0,
+          "height": 6.0,
+          "depth": 2.54
+        }
+      ],
+      "openscad_module": "push_button_12mm",
+      "datasheet_url": null
+    },
+    {
+      "id": "battery_18650",
+      "name": "18650 Li-Ion Batteri",
+      "category": "power",
+      "description": "Standard 18650 genopladeligt lithium-ion batteri. 3.7V, typisk 2000-3500mAh.",
+      "dimensions": {
+        "width": 18.6,
+        "depth": 65.2,
+        "height": 18.6,
+        "unit": "mm",
+        "notes": "Cylindrisk. Diameter 18.6mm, laengde 65.2mm (inkl. protection circuit)."
+      },
+      "mounting": {
+        "type": "cradle",
+        "tolerance": 0.5,
+        "notes": "Brug cylindrisk vugge med klips-fastholdelse eller batteriholder."
+      },
+      "clearance": {
+        "top": 3.0,
+        "bottom": 2.0,
+        "notes": "Plads til kontaktfjedre i holder."
+      },
+      "openscad_module": "battery_18650",
+      "datasheet_url": null
+    }
+  ]
+}

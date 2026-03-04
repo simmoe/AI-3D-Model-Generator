@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "description": "Verificerede OpenSCAD-teknikker til AI-kodegenerering. Alle patterns er testet med OpenSCAD 2021.01.",
+  "techniques": {
+    "hollow_cylinder": {
+      "name": "Hul cylinder (kop, vase, roer)",
+      "pattern": "difference() {\n    cylinder(h=HEIGHT, d=OUTER_D, $fn=40);\n    translate([0, 0, WALL])\n    cylinder(h=HEIGHT, d=OUTER_D - WALL*2, $fn=40);\n}",
+      "notes": "Bund-tykkelse = WALL. Render: <0.3s",
+      "use_when": "Cylindriske beholdere, kopper, vaser, runde enclosures"
+    },
+    "rotate_extrude_profile": {
+      "name": "Rotationsprofil (praecis vaegform)",
+      "pattern": "rotate_extrude($fn=40)\npolygon(points=[\n    [INNER_R, 0], [OUTER_R, 0],\n    [OUTER_R, WALL], [OUTER_R-WALL, WALL],\n    [OUTER_R-WALL, HEIGHT-WALL], [OUTER_R, HEIGHT-WALL],\n    [OUTER_R, HEIGHT], [INNER_R, HEIGHT],\n    [INNER_R, HEIGHT-WALL], [INNER_R+WALL, HEIGHT-WALL],\n    [INNER_R+WALL, WALL], [INNER_R, WALL]\n]);",
+      "notes": "ALLE X-vaerdier SKAL vaere >= 0. Giver praecis kontrol over vaeg-profil. Render: <0.01s. Bedste teknik for rotationssymmetriske dele.",
+      "use_when": "Kopper, skåle, ringe, cylindriske enclosures med variabel vaegtykkelse"
+    },
+    "ergonomic_handle": {
+      "name": "Ergonomisk haandtag (hull af cylindre)",
+      "pattern": "translate([ATTACH_X, 0, 0])\nhull() {\n    translate([0, 0, TOP_Z]) rotate([0, 90, 0]) cylinder(h=THICK, d=END_D, $fn=30);\n    translate([CURVE_OUT, 0, TOP_Z-20]) rotate([0, 90, 0]) cylinder(h=THICK, d=MID_D, $fn=30);\n    translate([CURVE_OUT, 0, BOT_Z+20]) rotate([0, 90, 0]) cylinder(h=THICK, d=MID_D, $fn=30);\n    translate([0, 0, BOT_Z]) rotate([0, 90, 0]) cylinder(h=THICK, d=END_D, $fn=30);\n}",
+      "notes": "4 cylindre giver en buet, ergonomisk form. CURVE_OUT styrer hvor langt haandtaget stikker ud. Render: <0.02s",
+      "use_when": "Kopper, krus, vaerktoejer, greb"
+    },
+    "ventilation_slots_radial": {
+      "name": "Ventilationsslots (radialt paa cylinder)",
+      "pattern": "for (i = [0:NUM_SLOTS-1]) {\n    rotate([0, 0, i * (360/NUM_SLOTS)])\n    translate([RADIUS - WALL/2, -SLOT_W/2, START_Z])\n    cube([WALL+1, SLOT_W, SLOT_H]);\n}",
+      "notes": "Bruges inde i difference() med cylinderen. WALL+1 sikrer gennemgaaende hul. Render: <0.1s",
+      "use_when": "Ventilation, dekoration, lyd-aabninger paa cylindriske dele"
+    },
+    "ventilation_slots_linear": {
+      "name": "Ventilationsslots (lineaert paa flade)",
+      "pattern": "for (i = [0:NUM_SLOTS-1]) {\n    translate([START_X + i*(SLOT_W + GAP), -0.5, START_Z])\n    cube([SLOT_W, WALL+1, SLOT_H]);\n}",
+      "notes": "Bruges inde i difference() med kassen. Render: <0.05s",
+      "use_when": "Ventilation paa flade sider af rektangulaere enclosures"
+    },
+    "snap_fit_tab": {
+      "name": "Snap-fit tab",
+      "pattern": "module snap_tab(w=8, h=10, lip=2) {\n    union() {\n        cube([3, w, h]);\n        translate([3, 0, h-lip])\n        rotate([0, 30, 0])\n        cube([2, w, lip]);\n    }\n}",
+      "notes": "Vinklet lip giver snap-effekt. Bruges paa laag/base-forbindelser. Render: <0.06s",
+      "use_when": "Laag der klikker fast, dele der samles uden skruer"
+    },
+    "screw_posts": {
+      "name": "Skrueposter med hul",
+      "pattern": "module screw_post(h=8, od=8, id=2.5) {\n    difference() {\n        cylinder(h=h, d=od, $fn=20);\n        translate([0, 0, -0.01])\n        cylinder(h=h+0.02, d=id, $fn=20);\n    }\n}\nfor (a = [0, 90, 180, 270]) {\n    rotate([0, 0, a])\n    translate([RADIUS, 0, 0])\n    screw_post();\n}",
+      "notes": "id=2.5 passer til M3 skrue. id=3.2 for M3 gennemgaaende. Render: <1.1s",
+      "use_when": "Samling af base/laag, montering af komponenter"
+    },
+    "feet_conical": {
+      "name": "Koniske foedder",
+      "pattern": "for (a = [0, 90, 180, 270]) {\n    rotate([0, 0, a])\n    translate([RADIUS, 0, 0])\n    cylinder(h=FOOT_H, d1=FOOT_D, d2=FOOT_D*0.8, $fn=20);\n}",
+      "notes": "Giver stabil base. d1>d2 for konisk form. Render: <0.4s",
+      "use_when": "Bunde af enclosures, kopper, bokse der skal staa stabilt"
+    },
+    "lip_for_lid": {
+      "name": "Lip/kant til laag-samling",
+      "pattern": "// Paa basen (ydre lip)\ntranslate([0, 0, HEIGHT])\ndifference() {\n    cylinder(h=LIP_H, d=OUTER_D, $fn=40);\n    translate([0, 0, -0.01])\n    cylinder(h=LIP_H+0.02, d=OUTER_D - LIP_W*2, $fn=40);\n}\n\n// Paa laaget (indre lip) — OUTER_D-LIP_W*2 + TOLERANCE\ntranslate([0, 0, LID_THICKNESS])\ndifference() {\n    cylinder(h=LIP_H, d=OUTER_D - LIP_W*2 - TOLERANCE, $fn=40);\n    translate([0, 0, -0.01])\n    cylinder(h=LIP_H+0.02, d=OUTER_D - LIP_W*4, $fn=40);\n}",
+      "notes": "Base har ydre ring, laag har indre ring. TOLERANCE typisk 0.3-0.5mm. Render: <0.3s",
+      "use_when": "Enhver base+laag forbindelse"
+    },
+    "reinforcement_ribs": {
+      "name": "Forstærkningsribber",
+      "pattern": "for (a = [0, 90, 180, 270]) {\n    rotate([0, 0, a])\n    translate([INNER_R, -RIB_THICK/2, 0])\n    cube([RIB_DEPTH, RIB_THICK, RIB_HEIGHT]);\n}",
+      "notes": "Placeres paa indersiden af vaegge. Typisk 1-2mm tykke, 3-5mm dybe. Render: <0.1s",
+      "use_when": "Styrke paa tynde vaegge, forstærkning ved belastningspunkter"
+    },
+    "component_slot": {
+      "name": "Komponent-slot (rektangulaer)",
+      "pattern": "// Slot til komponent (inde i difference())\ntranslate([SLOT_X - COMP_W/2 - TOL, SLOT_Y - COMP_D/2 - TOL, SLOT_Z])\ncube([COMP_W + TOL*2, COMP_D + TOL*2, COMP_H + TOL]);",
+      "notes": "TOL = tolerance (typisk 0.2-0.3mm pr. side). Render: instant",
+      "use_when": "Montering af elektronik, sensorer, batterier"
+    },
+    "port_cutout": {
+      "name": "Port-aabning (USB, knap, display)",
+      "pattern": "// Port-udskæring (inde i difference())\ntranslate([PORT_X - PORT_W/2 - 0.25, -1, PORT_Z - PORT_H/2 - 0.25])\ncube([PORT_W + 0.5, WALL + 2, PORT_H + 0.5]);",
+      "notes": "+0.5mm margin rundt om porten. -1 og WALL+2 sikrer gennemgaaende hul. Render: instant",
+      "use_when": "USB-C, micro-USB, knapper, display-vinduer, grove-porte"
+    },
+    "rectangular_enclosure": {
+      "name": "Rektangulaer enclosure (boks)",
+      "pattern": "difference() {\n    cube([WIDTH, DEPTH, HEIGHT]);\n    translate([WALL, WALL, WALL])\n    cube([WIDTH-WALL*2, DEPTH-WALL*2, HEIGHT]);\n}",
+      "notes": "Aaben top. Translate([WALL,...]) giver ensartet vægtykkelse. Render: instant",
+      "use_when": "Firkantede enclosures, controller-bokse, batterirum"
+    }
+  }
+}

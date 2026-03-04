@@ -1,0 +1,24 @@
+{
+  "name": "ddu-3d-frontend",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "vite dev --port 5173",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-auto": "^2.1.0",
+    "@sveltejs/kit": "^1.27.6",
+    "svelte": "^4.2.8",
+    "svelte-check": "^3.6.2",
+    "tslib": "^2.6.2",
+    "typescript": "^5.3.3",
+    "vite": "^4.5.1"
+  },
+  "dependencies": {
+    "gcode-preview": "^2.18.0",
+    "three": "^0.160.0"
+  },
+  "type": "module"
+}
